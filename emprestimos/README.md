@@ -7,7 +7,7 @@ API REST para controlar o empréstimo de equipamentos (notebooks, monitores e he
 Requisitos: Java 21 e Maven.
 
 ```
-git clone <link-do-repositorio>
+git clone https://github.com/vitoria-moraes/Elas_tech/tree/master/emprestimos
 cd emprestimos
 mvn spring-boot:run
 ```
