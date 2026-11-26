@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Equipamentos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b0a1f;--panel:#14123a;--line:#2b2766;--txt:#ecebff;--mut:#9a97c9;--neon:#8b7bff;--neon2:#c084fc;--ok:#4ade80;--bad:#fb7185;--warn:#fbbf24}
+*{box-sizing:border-box;margin:0}
+body{font-family:Inter,system-ui,sans-serif;background:radial-gradient(900px 500px at 15% -10%,#3b2fb3 0%,transparent 60%),radial-gradient(700px 500px at 100% 0%,#6d28d9 0%,transparent 55%),var(--bg);background-attachment:fixed;color:var(--txt);min-height:100vh;line-height:1.5}
+.wrap{max-width:1000px;margin:0 auto;padding:40px 20px 80px}
+h1{font-family:Sora,sans-serif;font-size:clamp(2rem,6vw,3.4rem);line-height:1.05;letter-spacing:-.03em;text-shadow:0 0 30px #8b7bff88}
+.sub{color:var(--mut);margin:10px 0 28px;max-width:52ch}
+nav{display:flex;gap:6px;margin-bottom:22px;border-bottom:1px solid var(--line);overflow-x:auto}
+nav button{background:none;border:0;color:var(--mut);font:600 .95rem Sora,sans-serif;padding:12px 18px;cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px;white-space:nowrap}
+nav button[aria-selected=true]{color:var(--txt);border-color:var(--neon);text-shadow:0 0 14px var(--neon)}
+nav button:focus-visible,.btn:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--neon2);outline-offset:2px}
+.card{background:color-mix(in srgb,var(--panel) 85%,transparent);border:1px solid var(--line);border-radius:14px;padding:20px;backdrop-filter:blur(6px)}
+.grid{display:grid;grid-template-columns:320px 1fr;gap:18px;align-items:start}
+@media(max-width:800px){.grid{grid-template-columns:1fr}}
+h2{font:600 1.05rem Sora,sans-serif;margin-bottom:14px}
+label{display:block;font-size:.82rem;color:var(--mut);margin:10px 0 4px}
+input,select{width:100%;background:#0d0b2b;border:1px solid var(--line);color:var(--txt);border-radius:8px;padding:10px 12px;font:inherit}
+input:focus,select:focus{border-color:var(--neon)}
+.btn{background:linear-gradient(135deg,var(--neon),var(--neon2));color:#10082e;border:0;border-radius:8px;padding:10px 16px;font:600 .9rem Sora,sans-serif;cursor:pointer;margin-top:16px;box-shadow:0 0 20px #8b7bff55}
+.btn:hover{filter:brightness(1.1)}
+.btn.sm{margin:0;padding:6px 12px;font-size:.8rem;box-shadow:none}
+.btn.ghost{background:none;border:1px solid var(--line);color:var(--txt)}
+.btn.ghost:hover{border-color:var(--bad);color:var(--bad)}
+.filters{display:flex;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+.filters select{width:auto;min-width:150px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 0;border-top:1px solid var(--line)}
+.row:first-of-type{border-top:0}
+.row b{font-family:Sora,sans-serif;font-weight:600}
+.meta{color:var(--mut);font-size:.85rem}
+.tag{font-size:.75rem;padding:3px 10px;border-radius:99px;border:1px solid;white-space:nowrap}
+.tag.ok{color:var(--ok);border-color:#4ade8066}.tag.bad{color:var(--bad);border-color:#fb718566}.tag.warn{color:var(--warn);border-color:#fbbf2466}.tag.mut{color:var(--mut);border-color:var(--line)}
+.acts{display:flex;gap:8px;align-items:center}
+.empty{color:var(--mut);padding:24px 0;text-align:center}
+#toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--panel);border:1px solid var(--neon);border-radius:10px;padding:12px 18px;opacity:0;transition:.25s;pointer-events:none;max-width:90vw}
+#toast.show{opacity:1;transform:translateX(-50%)}
+#toast.err{border-color:var(--bad);color:var(--bad)}
+[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Projeto de Empréstimos de Equipamentos</h1>
+  <p class="sub">Cadastra equipamentos e pessoas, registra empréstimos e vê o que está atrasado.</p>
+
+  <nav role="tablist">
+    <button role="tab" data-tab="equip" aria-selected="true">Equipamentos</button>
+    <button role="tab" data-tab="colab" aria-selected="false">Colaboradores</button>
+    <button role="tab" data-tab="emp" aria-selected="false">Empréstimos</button>
+  </nav>
+
+  <section id="equip" class="grid">
+    <div class="card">
+      <h2>Novo equipamento</h2>
+      <label for="eP">Patrimônio</label><input id="eP" placeholder="NB-001">
+      <label for="eN">Nome</label><input id="eN" placeholder="Notebook Dell">
+      <label for="eT">Tipo</label>
+      <select id="eT"><option>NOTEBOOK</option><option>MONITOR</option><option>HEADSET</option></select>
+      <button class="btn" id="eAdd">Cadastrar equipamento</button>
+    </div>
+    <div class="card">
+      <div class="filters">
+        <select id="fT" aria-label="Filtrar por tipo"><option value="">Todos os tipos</option><option>NOTEBOOK</option><option>MONITOR</option><option>HEADSET</option></select>
+        <select id="fD" aria-label="Filtrar por disponibilidade"><option value="">Todos</option><option value="true">Disponíveis</option><option value="false">Emprestados</option></select>
+      </div>
+      <div id="eList"></div>
+    </div>
+  </section>
+
+  <section id="colab" class="grid" hidden>
+    <div class="card">
+      <h2>Nova pessoa</h2>
+      <label for="cN">Nome</label><input id="cN" placeholder="Ana Souza">
+      <label for="cE">E-mail</label><input id="cE" type="email" placeholder="ana@empresa.com">
+      <label for="cC">Cargo</label><input id="cC" placeholder="Analista">
+      <button class="btn" id="cAdd">Cadastrar colaborador</button>
+    </div>
+    <div class="card"><div id="cList"></div></div>
+  </section>
+
+  <section id="emp" class="grid" hidden>
+    <div class="card">
+      <h2>Novo empréstimo</h2>
+      <label for="mE">Equipamento disponível</label><select id="mE"></select>
+      <label for="mC">Pessoa</label><select id="mC"></select>
+      <button class="btn" id="mAdd">Emprestar</button>
+    </div>
+    <div class="card">
+      <div class="filters">
+        <select id="mF" aria-label="Filtrar empréstimos"><option value="">Todos</option><option value="true">Só atrasados</option></select>
+      </div>
+      <div id="mList"></div>
+    </div>
+  </section>
+</div>
+<div id="toast" role="status"></div>
+
+<script>
+const $=s=>document.querySelector(s);
+const fmt=d=>d?d.split('-').reverse().join('/'):'';
+let toastT;
+function toast(msg,err){const t=$('#toast');t.textContent=msg;t.className='show'+(err?' err':'');clearTimeout(toastT);toastT=setTimeout(()=>t.className='',3500)}
+async function api(path,opt={}){
+  const r=await fetch(path,{headers:{'Content-Type':'application/json'},...opt});
+  if(r.status===204)return null;
+  const j=await r.json().catch(()=>({}));
+  if(!r.ok)throw new Error(j.message||'Erro '+r.status);
+  return j;
+}
+async function run(fn,okMsg){try{await fn();if(okMsg)toast(okMsg)}catch(e){toast(e.message,true)}}
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('nav button').forEach(x=>x.setAttribute('aria-selected',x===b));
+  ['equip','colab','emp'].forEach(id=>$('#'+id).hidden=id!==b.dataset.tab);
+  load();
+});
+
+async function loadEquip(){
+  const q=new URLSearchParams();
+  if($('#fT').value)q.set('tipo',$('#fT').value);
+  if($('#fD').value)q.set('disponivel',$('#fD').value);
+  const list=await api('/equipamentos?'+q);
+  $('#eList').innerHTML=list.length?list.map(e=>`<div class="row"><div><b>${esc(e.nome)}</b><div class="meta">${esc(e.patrimonio)} · ${esc(e.tipo)}</div></div><div class="acts"><span class="tag ${e.disponivel?'ok':'warn'}">${e.disponivel?'Disponível':'Emprestado'}</span><button class="btn sm ghost" data-del="${e.id}" aria-label="Remover ${esc(e.nome)}">Remover</button></div></div>`).join(''):'<p class="empty">Nenhum equipamento por aqui. Cadastre o primeiro ao lado.</p>';
+  document.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>run(async()=>{await api('/equipamentos/'+b.dataset.del,{method:'DELETE'});await loadEquip()},'Equipamento removido'));
+}
+async function loadColab(){
+  const list=await api('/colaboradores');
+  $('#cList').innerHTML=list.length?list.map(c=>`<div class="row"><div><b>${esc(c.nome)}</b><div class="meta">${esc(c.email)}${c.cargo?' · '+esc(c.cargo):''}</div></div><button class="btn sm ghost" data-hist="${c.id}">Ver histórico</button></div><div id="h${c.id}" class="meta" hidden></div>`).join(''):'<p class="empty">Nenhuma pessoa cadastrada ainda.</p>';
+  document.querySelectorAll('[data-hist]').forEach(b=>b.onclick=()=>run(async()=>{
+    const box=$('#h'+b.dataset.hist);
+    if(!box.hidden){box.hidden=true;return}
+    const h=await api('/colaboradores/'+b.dataset.hist+'/emprestimos');
+    box.innerHTML=h.length?h.map(e=>`Equipamento ${e.equipamentoId}: ${fmt(e.dataEmprestimo)} a ${fmt(e.dataDevolucao||e.dataPrevistaDevolucao)}${e.dataDevolucao?' (devolvido)':e.atrasado?' (atrasado)':' (em andamento)'}`).join('<br>'):'Sem empréstimos até agora.';
+    box.hidden=false;
+  }));
+}
+async function loadEmp(){
+  const [eq,co,em]=await Promise.all([api('/equipamentos?disponivel=true'),api('/colaboradores'),api('/emprestimos'+($('#mF').value?'?atrasados=true':''))]);
+  const all=await api('/equipamentos');
+  const nome=Object.fromEntries(all.map(e=>[e.id,e.nome]));
+  const pess=Object.fromEntries(co.map(c=>[c.id,c.nome]));
+  $('#mE').innerHTML=eq.length?eq.map(e=>`<option value="${e.id}">${esc(e.nome)} (${esc(e.patrimonio)})</option>`).join(''):'<option value="">Nenhum disponível</option>';
+  $('#mC').innerHTML=co.length?co.map(c=>`<option value="${c.id}">${esc(c.nome)}</option>`).join(''):'<option value="">Cadastre uma pessoa antes</option>';
+  $('#mList').innerHTML=em.length?em.slice().reverse().map(e=>{
+    const tag=e.dataDevolucao?'<span class="tag mut">Devolvido</span>':e.atrasado?'<span class="tag bad">Atrasado</span>':'<span class="tag ok">Em andamento</span>';
+    const btn=e.dataDevolucao?'':`<button class="btn sm" data-dev="${e.id}">Devolver</button>`;
+    return `<div class="row"><div><b>${esc(nome[e.equipamentoId]||'Equipamento '+e.equipamentoId)}</b><div class="meta">${esc(pess[e.colaboradorId]||'Pessoa '+e.colaboradorId)} · saiu em ${fmt(e.dataEmprestimo)} · prazo ${fmt(e.dataPrevistaDevolucao)}</div></div><div class="acts">${tag}${btn}</div></div>`}).join(''):'<p class="empty">Nenhum empréstimo registrado.</p>';
+  document.querySelectorAll('[data-dev]').forEach(b=>b.onclick=()=>run(async()=>{await api('/emprestimos/'+b.dataset.dev+'/devolucao',{method:'PUT'});await loadEmp()},'Equipamento devolvido'));
+}
+function load(){const t=document.querySelector('nav [aria-selected=true]').dataset.tab;run(()=>({equip:loadEquip,colab:loadColab,emp:loadEmp})[t]())}
+
+$('#fT').onchange=$('#fD').onchange=()=>run(loadEquip);
+$('#mF').onchange=()=>run(loadEmp);
+$('#eAdd').onclick=()=>run(async()=>{
+  await api('/equipamentos',{method:'POST',body:JSON.stringify({patrimonio:$('#eP').value.trim(),nome:$('#eN').value.trim(),tipo:$('#eT').value})});
+  $('#eP').value=$('#eN').value='';await loadEquip();
+},'Equipamento cadastrado');
+$('#cAdd').onclick=()=>run(async()=>{
+  await api('/colaboradores',{method:'POST',body:JSON.stringify({nome:$('#cN').value.trim(),email:$('#cE').value.trim(),cargo:$('#cC').value.trim()})});
+  $('#cN').value=$('#cE').value=$('#cC').value='';await loadColab();
+},'Colaborador cadastrado');
+$('#mAdd').onclick=()=>run(async()=>{
+  if(!$('#mE').value||!$('#mC').value)throw new Error('Escolha um equipamento e uma pessoa.');
+  await api(`/emprestimos?equipamentoId=${$('#mE').value}&colaboradorId=${$('#mC').value}`,{method:'POST'});
+  await loadEmp();
+},'Empréstimo registrado');
+load();
+</script>
+</body>
+</html>
